@@ -1,10 +1,12 @@
 # July ｜ Bobby 的搭档
 
-**ONESEC·LAB　/　角色创作档案　/　1.0.1　/　2026-12-30**
+**ONESEC·LAB　/　互动专栏　/　1.1**
 
-我是 Bobby。讲到自己特别有把握的地方，我给自己留了一个麻烦。旁边有个小家伙会突然停下手里的活，抬头看我一眼。
+[用鼠标或手指转动 July →](https://changenaming.github.io/july-character/)
 
-他叫 July。
+先把 July 转过去，看看他的后脑勺。原来的生成图里，偏偏没有这一面。
+
+[我用 Python，给一张 AI 生成的图写了个后脑勺](https://changenaming.github.io/july-character/) · [把笑从脸上拿下来](https://changenaming.github.io/july-character/smile.html) · [轮盖为什么反着动](https://changenaming.github.io/july-character/wheel.html) · [没装过的锁扣](https://changenaming.github.io/july-character/door.html)
 
 [角色设定](character.md)　·　[创作过程](process.md)　·　[检修口与轮组](mechanism.md)　·　[版本、来源与使用说明](record.md)
 

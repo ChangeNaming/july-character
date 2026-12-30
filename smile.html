@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我把 July 的笑从脸上拿了下来 · July</title><meta name="description" content="我一直以为，给小机器人做个笑脸，在黑屏上画两道弯弯就行。"><style>*{box-sizing:border-box}
+:root{--paper:#fffbf3;--warm:#ed671d;--ink:#38241a;--muted:#815a43;--line:#e6d6c4;--red:#a83b0a;--display:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.88 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:5px}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:none;font-size:14px;line-height:1.6;padding:7px 10px;border-radius:7px}
+button:hover,button[aria-pressed=true]{color:#8d360b;background:#fae7cf}
+a:hover{color:#c4470b}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+nav{border-bottom:1px solid var(--line)}
+.wrap,nav>div,footer{width:min(1060px,91vw);margin:auto}
+nav>div,.row{display:flex;align-items:center;gap:23px}
+nav>div{height:70px}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a[aria-current]{color:var(--ink);box-shadow:0 2px var(--warm);font-weight:700}
+nav .brand{display:flex;align-items:center;gap:12px;font:bold 16px Arial,sans-serif;letter-spacing:1.7px;margin-right:auto;color:var(--ink);box-shadow:none}
+.brand:before{content:"";width:18px;height:18px;background:var(--warm);clip-path:polygon(0 70%,33% 70%,33% 39%,63% 39%,63% 0,100% 0,100% 100%,0 100%)}
+small,.number,output{font:600 13px/1.4 Consolas,monospace;letter-spacing:.075em;color:var(--red)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3%;align-items:center;padding:26px 0 36px;border-bottom:1px solid var(--line)}
+.hero h1{font:bold clamp(95px,12vw,148px)/1 Georgia;letter-spacing:-.06em;margin:24px 0 36px}
+.hero h2{font-size:clamp(28px,3.2vw,40px);line-height:1.42;letter-spacing:-.045em;margin:0 0 26px}
+.hero p{margin:10px 0;max-width:23em;line-height:1.8}
+.hero .tip{color:var(--muted);font-size:15px}
+.stage{position:relative;width:min(100%,445px);aspect-ratio:3/4;margin:auto;isolation:isolate}
+.stage:before{content:"";position:absolute;z-index:-1;inset:92.5% 9% 1.6%;background:radial-gradient(ellipse closest-side,#68371342,transparent);filter:blur(5px)}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage.ready img{visibility:hidden}
+.stage canvas,#geometry{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas:active,.stage canvas:active{cursor:grabbing}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.controls output{margin-right:10px;font-size:15px}
+#auto{min-width:80px;border:1px solid #d6bc9d;border-radius:24px}
+#auto span{font-size:12px}
+article,.next{width:min(676px,88vw);margin:58px auto 0;font-size:18px;line-height:2;letter-spacing:.012em}
+article p{margin:1.08em 0}
+article h2,article h1{font-weight:750;line-height:1.42;letter-spacing:-.036em;margin:1.8em 0 .75em;text-wrap:balance}
+article h1{font-size:clamp(32px,4.7vw,48px);margin-top:18px}
+article h2{font-size:29px}
+.lede{font-family:var(--display);font-size:1.45em;font-weight:bold;line-height:1.65}
+em{font-style:normal}
+code{font: .91em/1.7 Consolas,monospace;background:#f9ecda;padding:3px 6px;overflow-wrap:anywhere;border-radius:4px}
+pre{padding:21px 25px;border-left:3px solid var(--warm);background:#f8efdf;white-space:pre-wrap;border-radius:0 9px 9px 0}pre code{background:none;padding:0;display:block;font-size:16px;color:#6f2e0e}
+figure{margin:36px 0 30px}figure.inter{border:1px solid var(--line);border-radius:15px;padding:20px 27px}
+figcaption,.meta{font-size:14px;line-height:1.7;color:var(--muted);letter-spacing:0}
+figcaption{margin-top:14px}figure .row{justify-content:space-between;gap:6px;flex-wrap:wrap}
+figure canvas,video{display:block;width:100%;height:auto;margin:12px auto;border-radius:11px}
+video{max-height:58vh;object-fit:contain}
+#geometry[data-type=eyes]{background:radial-gradient(ellipse at 38% 30%,#492616,#1e100c)}
+input[type=range]{accent-color:#dc590e;width:100%;display:block;margin:8px 0 15px}
+.next{border-top:1px solid var(--line);padding:28px 0 15px}
+.next a{display:block;font-size:22px;line-height:1.6;color:var(--ink);font-weight:700;text-decoration:none;margin-top:12px}
+.next a:hover{color:var(--red)}
+footer{margin:64px auto 0;border-top:1px solid var(--line);padding:25px 0 45px;font-size:14px;color:var(--muted);display:flex;gap:20px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:760px){
+nav>div{height:58px;gap:14px}nav .brand{font-size:12px;gap:6px;letter-spacing:.35px}
+nav a{font-size:13px}.brand:before{width:13px;height:13px}
+.hero{display:flex;flex-direction:column;padding:28px 0 22px;gap:0;align-items:stretch}
+.hero h1{display:inline-block;font-size:52px;margin:0 0 12px 12px;vertical-align:middle}
+.hero h2{font-size:29px;line-height:1.32;margin:8px 0 15px}.hero .number{vertical-align:middle;font-size:12px}
+.hero p{font-size:16px;margin:4px 0;max-width:none}.hero .tip{font-size:14px}
+.stage{width:min(82%,34vh)}.controls{gap:4px}.controls button{font-size:13px;padding:6px 9px}.controls output{font-size:14px}
+article,.next{margin-top:32px;font-size:17px;line-height:1.92}article h2{font-size:25px}
+figure.inter{padding:13px 12px}.row button{font-size:13px;padding:5px 7px}figure .row{gap:2px}
+pre{padding:15px 12px}pre code{font-size:14px}
+footer{gap:12px}footer span{width:100%}
+}
+@media(max-width:380px){nav>div{gap:9px}.brand:before{display:none}.hero h2{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><body><nav><div><a href="index.html" class="brand">ONESEC·LAB</a><a href="index.html">后脑勺</a><a href="smile.html" aria-current="page">笑眼</a><a href="wheel.html">轮盖</a><a href="door.html">开舱</a></div></nav><main><article><small>BOBBY　 /　 JULY　　02</small><h1>我把 July 的笑从脸上拿了下来</h1>
+<p>我一直以为，给小机器人做个笑脸，在黑屏上画两道弯弯就行。</p>
+<p>直到我在 Blender 里把 July 的脑袋藏了起来。</p>
+<p>只剩一双眼睛悬在半空。</p>
+<p>正面看，挺开心。转到侧面，我愣了一下。原来一张笑脸也有厚薄远近。</p>
+<p>你自己转一下。把下面这双眼睛转到快看不见的位置。</p>
+<figure class="inter"><div class="row"><small>取下来的表情</small><output id="read"></output></div><canvas id="geometry" data-type="eyes" width="960" height="415"></canvas><input id="amount" type="range" min="-90" max="90" value="0" aria-label="眼睛的观察角度"><div class="row"><button data-eye="smile" aria-pressed="true">笑</button><button data-eye="look">低头看</button><button data-eye="blink">闭眼</button><button data-eye="focus">专注</button></div><figcaption>左右拖动，看看每一格的位置。点表情切换。用原模型的像素排布和玻璃曲面重绘，格缝已放大。</figcaption></figure>
+<p>这两道弯，一共 312 格。</p>
+<p>面朝你的时候，画面左边 159 格，右边 153 格。右边那只还往下掉了差不多一格。</p>
+<p>写到这里，我很想把它们对齐试试。毕竟程序画的东西，复制一只，翻个面，多省心。</p>
+<p>可我喜欢的那张脸有一点劲儿，好像他已经听出来我说漏了什么，碍于我还在说，很辛苦地先憋着。</p>
+<p>我怕两边一齐，憋笑就成了欢迎光临。</p>
+<p>所以我们在写笑脸的函数里，专门给其中一只眼睛开了小灶。</p>
+<pre><code class="language-python">if style == &quot;smile&quot; and a == 1:
+    z -= .026
+</code></pre>
+<p>平时不用。只在他笑的时候，往下挪这么一点点。</p>
+<p>还有个更麻烦的地方。July 那块黑玻璃是鼓起来的。要把这两道弯贴上去，最外边的几格得绕着玻璃往后走，靠中间的几格又得往前来。</p>
+<p>我们让每一格的四个角，分别去问自己脚底下那块玻璃有多高。问完，各自往外让一点点，站好。</p>
+<p>所以你刚才把笑转过去，它还在那儿，弯弯地兜着一个已经被拿走的脑袋。</p>
+<p>试试点一下“专注”。</p>
+<p>好，现在我得回去检查一下，刚才到底哪句话说漏了。</p>
+</article><aside class="next"><small>接着读　 /　 03</small><a href="wheel.html">为了让轮盖“唰”地缩进去，我先让它往外跑　→</a></aside></main><footer><span>© Bobby · ONESEC·LAB</span><a href="archive.html#character">角色设定</a><a href="archive.html#record">创作记录</a><a href="https://github.com/ChangeNaming/july-character">GitHub ↗</a></footer><script>(()=>{
+const cv=document.querySelector('#geometry')
+if(!cv)return
+const g=cv.getContext('2d'),slider=document.querySelector('#amount'),lab=document.querySelector('#read'),isEye=cv.dataset.type==='eyes'
+const data={"eyes":{"smile":[[[-9,-3],[-9,-2],[-9,-1],[-9,0],[-9,1],[-9,2],[-9,3],[-8,-4],[-8,-3],[-8,-2],[-8,-1],[-8,0],[-8,1],[-8,2],[-8,3],[-8,4],[-7,-5],[-7,-4],[-7,-3],[-7,-2],[-7,-1],[-7,0],[-7,1],[-7,2],[-7,3],[-7,4],[-7,5],[-6,-3],[-6,-2],[-6,-1],[-6,0],[-6,1],[-6,2],[-6,3],[-6,4],[-6,5],[-6,6],[-5,-1],[-5,0],[-5,1],[-5,2],[-5,3],[-5,4],[-5,5],[-5,6],[-5,7],[-4,0],[-4,1],[-4,2],[-4,3],[-4,4],[-4,5],[-4,6],[-4,7],[-3,1],[-3,2],[-3,3],[-3,4],[-3,5],[-3,6],[-3,7],[-2,1],[-2,2],[-2,3],[-2,4],[-2,5],[-2,6],[-2,7],[-2,8],[-1,2],[-1,3],[-1,4],[-1,5],[-1,6],[-1,7],[-1,8],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[6,-8],[6,-7],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[7,-8],[7,-7],[7,-2],[7,-1],[7,0],[7,1],[7,2],[7,3],[7,4],[7,5],[8,-8],[8,-7],[8,-6],[8,-5],[8,-4],[8,-3],[8,-2],[8,-1],[8,0],[8,1],[8,2],[8,3],[8,4],[9,-6],[9,-5],[9,-4],[9,-3],[9,-2],[9,-1],[9,0],[9,1],[9,2],[9,3]],[[-9,-3],[-9,-2],[-9,-1],[-9,0],[-9,1],[-9,2],[-9,3],[-8,-4],[-8,-3],[-8,-2],[-8,-1],[-8,0],[-8,1],[-8,2],[-8,3],[-8,4],[-7,-5],[-7,-4],[-7,-3],[-7,-2],[-7,-1],[-7,0],[-7,1],[-7,2],[-7,3],[-7,4],[-7,5],[-6,-3],[-6,-2],[-6,-1],[-6,0],[-6,1],[-6,2],[-6,3],[-6,4],[-6,5],[-6,6],[-5,-1],[-5,0],[-5,1],[-5,2],[-5,3],[-5,4],[-5,5],[-5,6],[-5,7],[-4,0],[-4,1],[-4,2],[-4,3],[-4,4],[-4,5],[-4,6],[-4,7],[-3,1],[-3,2],[-3,3],[-3,4],[-3,5],[-3,6],[-3,7],[-2,1],[-2,2],[-2,3],[-2,4],[-2,5],[-2,6],[-2,7],[-2,8],[-1,2],[-1,3],[-1,4],[-1,5],[-1,6],[-1,7],[-1,8],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7],[4,-7],[4,-6],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[5,-7],[5,-6],[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[6,-7],[6,-6],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[7,-2],[7,-1],[7,0],[7,1],[7,2],[7,3],[7,4],[7,5],[8,-3],[8,-2],[8,-1],[8,0],[8,1],[8,2],[8,3],[8,4],[9,-3],[9,-2],[9,-1],[9,0],[9,1],[9,2],[9,3]]],"focus":[[[-9,1],[-9,2],[-8,1],[-8,2],[-7,1],[-7,2],[-6,1],[-6,2],[-5,1],[-5,2],[-4,1],[-4,2],[-3,-4],[-3,1],[-3,2],[-2,-4],[-2,-3],[-2,1],[-2,2],[-1,-4],[-1,-3],[-1,1],[-1,2],[0,-4],[0,-3],[0,-2],[0,-1],[0,0],[0,1],[0,2],[1,-4],[1,-3],[1,-2],[1,-1],[1,0],[1,1],[1,2],[2,-4],[2,-3],[2,-2],[2,-1],[2,0],[2,1],[2,2],[3,-4],[3,-3],[3,-2],[3,-1],[3,0],[3,1],[3,2],[4,-3],[4,-2],[4,-1],[4,0],[4,1],[4,2],[5,-3],[5,-2],[5,-1],[5,0],[5,1],[5,2],[6,-1],[6,0],[6,1],[6,2],[7,1],[7,2],[8,1],[8,2],[9,1],[9,2]],[[-9,1],[-9,2],[-8,1],[-8,2],[-7,1],[-7,2],[-6,1],[-6,2],[-5,1],[-5,2],[-4,1],[-4,2],[-3,-4],[-3,1],[-3,2],[-2,-4],[-2,-3],[-2,1],[-2,2],[-1,-4],[-1,-3],[-1,1],[-1,2],[0,-4],[0,-3],[0,-2],[0,-1],[0,0],[0,1],[0,2],[1,-4],[1,-3],[1,-2],[1,-1],[1,0],[1,1],[1,2],[2,-4],[2,-3],[2,-2],[2,-1],[2,0],[2,1],[2,2],[3,-4],[3,-3],[3,-2],[3,-1],[3,0],[3,1],[3,2],[4,-3],[4,-2],[4,-1],[4,0],[4,1],[4,2],[5,-3],[5,-2],[5,-1],[5,0],[5,1],[5,2],[6,-1],[6,0],[6,1],[6,2],[7,1],[7,2],[8,1],[8,2],[9,1],[9,2]]],"blink":[[[-9,-1],[-9,0],[-9,1],[-8,-1],[-8,0],[-8,1],[-7,-1],[-7,0],[-7,1],[-6,-1],[-6,0],[-6,1],[-5,-1],[-5,0],[-5,1],[-4,-1],[-4,0],[-4,1],[-3,-1],[-3,0],[-3,1],[-2,-1],[-2,0],[-2,1],[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1],[2,-1],[2,0],[2,1],[3,-1],[3,0],[3,1],[4,-1],[4,0],[4,1],[5,-1],[5,0],[5,1],[6,-1],[6,0],[6,1],[7,-1],[7,0],[7,1],[8,-1],[8,0],[8,1],[9,-1],[9,0],[9,1]],[[-9,-1],[-9,0],[-9,1],[-8,-1],[-8,0],[-8,1],[-7,-1],[-7,0],[-7,1],[-6,-1],[-6,0],[-6,1],[-5,-1],[-5,0],[-5,1],[-4,-1],[-4,0],[-4,1],[-3,-1],[-3,0],[-3,1],[-2,-1],[-2,0],[-2,1],[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1],[2,-1],[2,0],[2,1],[3,-1],[3,0],[3,1],[4,-1],[4,0],[4,1],[5,-1],[5,0],[5,1],[6,-1],[6,0],[6,1],[7,-1],[7,0],[7,1],[8,-1],[8,0],[8,1],[9,-1],[9,0],[9,1]]],"look":[[[-7,-1],[-7,0],[-7,1],[-6,-3],[-6,-2],[-6,-1],[-6,0],[-6,1],[-6,2],[-6,3],[-5,-3],[-5,-2],[-5,-1],[-5,0],[-5,1],[-5,2],[-5,3],[-4,-4],[-4,-3],[-4,-2],[-4,-1],[-4,0],[-4,1],[-4,2],[-4,3],[-4,4],[-3,-4],[-3,-3],[-3,-2],[-3,-1],[-3,0],[-3,1],[-3,2],[-3,3],[-3,4],[-2,-5],[-2,-4],[-2,-3],[-2,-2],[-2,-1],[-2,0],[-2,1],[-2,2],[-2,3],[-2,4],[-2,5],[-1,-5],[-1,-4],[-1,-3],[-1,-2],[-1,-1],[-1,0],[-1,1],[-1,2],[-1,3],[-1,4],[-1,5],[0,-5],[0,-4],[0,-3],[0,-2],[0,-1],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,-5],[1,-4],[1,-3],[1,-2],[1,-1],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[2,-5],[2,-4],[2,-3],[2,-2],[2,-1],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,-4],[3,-3],[3,-2],[3,-1],[3,0],[3,1],[3,2],[3,3],[3,4],[4,-4],[4,-3],[4,-2],[4,-1],[4,0],[4,1],[4,2],[4,3],[4,4],[5,-3],[5,-2],[5,-1],[5,0],[5,1],[5,2],[5,3],[6,-3],[6,-2],[6,-1],[6,0],[6,1],[6,2],[6,3],[7,-1],[7,0],[7,1]],[[-7,-1],[-7,0],[-7,1],[-6,-3],[-6,-2],[-6,-1],[-6,0],[-6,1],[-6,2],[-6,3],[-5,-3],[-5,-2],[-5,-1],[-5,0],[-5,1],[-5,2],[-5,3],[-4,-4],[-4,-3],[-4,-2],[-4,-1],[-4,0],[-4,1],[-4,2],[-4,3],[-4,4],[-3,-4],[-3,-3],[-3,-2],[-3,-1],[-3,0],[-3,1],[-3,2],[-3,3],[-3,4],[-2,-5],[-2,-4],[-2,-3],[-2,-2],[-2,-1],[-2,0],[-2,1],[-2,2],[-2,3],[-2,4],[-2,5],[-1,-5],[-1,-4],[-1,-3],[-1,-2],[-1,-1],[-1,0],[-1,1],[-1,2],[-1,3],[-1,4],[-1,5],[0,-5],[0,-4],[0,-3],[0,-2],[0,-1],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,-5],[1,-4],[1,-3],[1,-2],[1,-1],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[2,-5],[2,-4],[2,-3],[2,-2],[2,-1],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,-4],[3,-3],[3,-2],[3,-1],[3,0],[3,1],[3,2],[3,3],[3,4],[4,-4],[4,-3],[4,-2],[4,-1],[4,0],[4,1],[4,2],[4,3],[4,4],[5,-3],[5,-2],[5,-1],[5,0],[5,1],[5,2],[5,3],[6,-3],[6,-2],[6,-1],[6,0],[6,1],[6,2],[6,3],[7,-1],[7,0],[7,1]]]}}
+const sp=(a,p)=>Math.sign(a)*Math.pow(Math.abs(a),p)
+let style='smile',yaw=-.93,grab=null
+const render=()=>{
+ const a=isEye?slider.value*Math.PI/180:yaw,cos=Math.cos(a),sin=Math.sin(a)
+ const sc=isEye?506:199
+ const view=([x,y,z])=>{
+  const d=y*cos+x*sin
+  return [cv.width/2+sc*(x*cos-y*sin),cv.height/2-sc*((z+(isEye?.23:0))*.98+d*(isEye?.13:.2)),d]
+ }
+ function line(pts,color,width,fill=false,closed=true){
+  g.beginPath()
+  pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+  if(closed)g.closePath()
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(width){g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+ }
+ g.clearRect(0,0,cv.width,cv.height)
+ if(isEye){
+  const eyes=data.eyes[style]
+  lab.textContent=eyes.map(o=>o.length).join(' + ')+' 格'
+  const cell=(x,z)=>{
+   let u=x,v;z+=.035
+   for(let l=0;l<4;l++){v=(z+.093*u*u)/(1-.128*u*u);u=x/(1-.088*v)}
+   let r=(Math.abs(u/.877)**(2/.866)+Math.abs(v/.612)**(2/.866))**.866
+   return view([x,-.981+.133*r+.056*r**6.5+.92,z-.035])
+  }
+  for(let s=0;s<2;s++)for(let [i,j] of eyes[s]){
+   let dz=style==='smile'?.031:.0286
+   const x=(s?1:-1)*.394+i*.029,z=(style==='smile'?-.226-s*.026:-.237)+(style==='look'?-.076:0)+dz*j
+   let pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([dx,dy])=>cell(x+.0145*dx,z+dz*.5*dy))
+   line(pts,'#542815',1.2,'#ffda97')
+  }
+  return
+ }
+ const count=+slider.value
+ const rings=data.rings.slice(0,count).map(([y,w,h,z,k,t])=>Array.from({length:128},(_,i)=>{
+  const th=2*Math.PI*i/128,x=w*sp(Math.cos(th),k),v=h*sp(Math.sin(th),k)
+  let zz=z+v-t*(.093*x*x+.128*x*x*v)
+  zz-=.045*(Math.max(0,-zz)/.8)**3
+  return view([x*(1-.10*v*t)*.992,y*.835,zz*1.064])
+ }))
+ lab.textContent=count+' 圈 · '+(128*count).toLocaleString('en-US')+' 个点'
+ for(let r of rings)line(r,'#a95a3038',1.4)
+ let faces=[]
+ for(let j=1;j<count;j++)for(let i=0;i<128;i++){
+  const k=(i+1)%128,p=[rings[j-1][i],rings[j-1][k],rings[j][k],rings[j][i]]
+  faces.push([p.reduce((t,v)=>t+v[2],0),p,j,i])
+ }
+ for(let [,p,j,i] of faces.sort((a,b)=>b[0]-a[0])){
+  let ink='#8d5337'
+  line(p,'#eac4a0',.6,'#f8e5cc')
+  line([p[2],p[3]],ink,1.9,false,false)
+  if(i%4===0)line([p[1],p[2]],'#b68765',1.35,false,false)
+ }
+ line(rings[count-1],'#e45c15',4)
+ for(let [x,y] of rings[count-1]){g.fillStyle='#a73708';g.fillRect(x-1.7,y-1.7,3.4,3.4)}
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);grab=[e.clientX,isEye?+slider.value:yaw]}
+cv.onpointermove=e=>{if(!grab)return;let d=(e.clientX-grab[0])/cv.getBoundingClientRect().width;if(isEye)slider.value=grab[1]+d*220;else yaw=grab[1]+d*5;render()}
+cv.onlostpointercapture=()=>grab=null
+slider.oninput=render
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{
+ style=b.dataset.eye;document.querySelectorAll('[data-eye]').forEach(t=>t.setAttribute('aria-pressed',t===b));render()
+})
+document.querySelectorAll('[data-yaw]').forEach(b=>b.onclick=()=>{yaw=+b.dataset.yaw;render()})
+render()
+})()
+</script></body></html>
