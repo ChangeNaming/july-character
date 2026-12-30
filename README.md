@@ -1,10 +1,10 @@
 # July ｜ Bobby 的搭档
 
-**ONESEC·LAB　/　互动专栏　/　1.3.0**
+**ONESEC·LAB　/　互动专栏　/　1.3.1**
 
-[给 Codex 一张角色图，能在 Blender 里走多远？](https://changenaming.github.io/july-character/?v=1.3.0)
+[给 Codex 一张角色图，能在 Blender 里走多远？](https://changenaming.github.io/july-character/?v=1.3.1)
 
-把 July 拖到侧面，留意脑袋什么时候转回来。再[拉开渲染与线框](https://changenaming.github.io/july-character/?v=1.3.0#compare)，沿着笑眼、耳盘和领巾看看程序建出来的网格。
+把 July 拖到侧面，留意脑袋什么时候转回来。再[拉开渲染与线框](https://changenaming.github.io/july-character/?v=1.3.1#compare)，沿着笑眼、耳盘和领巾看看程序建出来的网格。
 
 [把笑从脸上拿下来](https://changenaming.github.io/july-character/smile.html) · [轮盖为什么反着动](https://changenaming.github.io/july-character/wheel.html) · [没装过的锁扣](https://changenaming.github.io/july-character/door.html)
 
