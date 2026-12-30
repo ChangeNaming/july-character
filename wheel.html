@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>为了让轮盖“唰”地缩进去，我先让它往外跑 · July</title><meta name="description" content="这段只有 2.4 秒。先看一遍。"><style>*{box-sizing:border-box}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>为了让轮盖缩进去，先让轮心往外跑 · July</title><meta name="description" content="2.4 秒。先看一遍。"><style>*{box-sizing:border-box}
 :root{--paper:#fffbf3;--warm:#ed671d;--ink:#38241a;--muted:#815a43;--line:#e6d6c4;--red:#a83b0a;--display:"Songti SC","Noto Serif CJK SC","SimSun",serif}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.88 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:5px}
@@ -67,27 +67,62 @@ footer{gap:12px}footer span{width:100%}
 }
 @media(max-width:380px){nav>div{gap:9px}.brand:before{display:none}.hero h2{font-size:26px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style><body><nav><div><a href="index.html" class="brand">ONESEC·LAB</a><a href="index.html">后脑勺</a><a href="smile.html">笑眼</a><a href="wheel.html" aria-current="page">轮盖</a><a href="door.html">开舱</a></div></nav><main><article><small>BOBBY　 /　 JULY　　03</small><h1>为了让轮盖“唰”地缩进去，我先让它往外跑</h1>
-<p>这段只有 2.4 秒。先看一遍。</p>
+
+.stage {touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:3px}
+.stage:active{cursor:grabbing}
+.stage>*{pointer-events:none}
+.stage video,.stage canvas,.stage img{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:0;margin:0;max-height:none;visibility:hidden}
+.stage[data-layer=still] img,.stage:not([data-layer]) img,.stage[data-layer=live] video,.stage[data-layer=draw] canvas{visibility:visible}
+.stage video{display:block;opacity:0;visibility:visible}
+.stage[data-layer=live] video{opacity:1}
+.curve{position:absolute;left:0;width:100%;height:auto;top:48%;stroke:#b85b24;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.stage:active .curve{opacity:.18}
+.hero .number{color:#a63f13;letter-spacing:.09em}
+.hero h2{font-size:clamp(26px,3vw,40px);text-wrap:balance;line-height:1.48}
+.hero p{text-wrap:pretty;max-width:24em}
+.hero .tip{margin-top:25px;letter-spacing:.03em}
+.split{--cut:50%;position:relative;isolation:isolate;width:min(100%,510px);aspect-ratio:3/4;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;overflow:hidden;margin:0 auto}
+.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.split .finished{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.split .wire{clip-path:inset(0 0 0 var(--cut))}
+.split input{position:absolute;opacity:0;pointer-events:none;width:100%;height:100%;inset:0;margin:0}
+.split .line{position:absolute;top:2%;bottom:1%;width:2px;left:var(--cut);transform:translateX(-1px);background:#f8772f;box-shadow:0 0 0 1px #fff6e955;pointer-events:none}
+.split span{display:grid;place-items:center;position:absolute;top:50%;left:clamp(23px,var(--cut),calc(100% - 23px));width:43px;height:43px;border-radius:50%;background:#fffdf9;color:#b44b12;box-shadow:0 3px 16px #30160030;border:2px solid #eb6d25;transform:translate(-50%,-50%);pointer-events:none}
+.split:focus-within span{box-shadow:0 0 0 4px #eb6d2530}
+.split svg{width:26px}
+#compare{margin:22px auto 36px;text-align:center}
+.split-labels{display:flex;justify-content:space-between;max-width:480px;margin:0 auto}
+.split-labels small{font:600 12px/1.6 system-ui;letter-spacing:.12em}
+blockquote{border-left:3px solid #ce7235;margin:28px 0;background:#faefdd90;padding:15px 24px;font-size:16px;line-height:1.85}
+blockquote p{margin:9px 0}
+.trace{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:28px 0 0;padding-block:18px;border-block:1px solid var(--line)}
+.trace b{font-size:15px;line-height:1.55;white-space:nowrap}
+.trace svg{flex:1;min-width:8px;height:16px;color:#d36c30}
+.trace b:last-child{color:#ae410e}
+@media(max-width:760px){.hero .number{display:block;letter-spacing:.09em;margin-bottom:8px}.hero h1{margin-left:0;font-size:60px}.hero h2{font-size:clamp(23px,6.7vw,30px);line-height:1.36}
+.hero .tip{margin-top:10px}.stage{width:min(90%,38vh)}.curve{stroke-width:2.7}
+.trace{gap:4px}.trace b{font-size:12px}.trace svg{max-width:26px}blockquote{padding:10px 16px}.split-labels small{font-size:11px}
+}
+
+</style><body><nav><div><a href="index.html" class="brand">ONESEC·LAB</a><a href="index.html">建模</a><a href="smile.html">笑眼</a><a href="wheel.html" aria-current="page">轮盖</a><a href="door.html">开舱</a></div></nav><main><article><small>JULY　 /　 ASTRA　　03</small><h1>为了让轮盖缩进去，先让轮心往外跑</h1>
+<p>2.4 秒。先看一遍。</p>
 <figure><video id="wheel" src="watch/snap.mp4" playsinline controls preload="metadata"></video><div class="controls"><button data-speed="1">原速再看一次</button><button data-speed=".25">四分之一速</button></div><figcaption>文中的帧号按 Blender 工程每秒 90 帧计。播放器输出为每秒 30 帧。</figcaption></figure>
-<p>看到中间那个小铜帽了吗？</p>
-<p>再放一遍，这回调到四分之一速。别管外面那一圈，盯住轮心。</p>
-<p>它要往里缩。动手之前，居然先往外顶了一下。</p>
-<p>我做这个镜头时，脑子里一直有个声音，像把一把尺子拉到底，手指一松，唰。</p>
-<p>卷尺往回跑的那一下当然快。可你要是没看见前面那只手把它拽紧，光看一截黄胶带往盒子里钻，感觉就差远了。</p>
-<p>July 的轮子也得有人拽它一下。</p>
-<p>我们给那颗小铜帽留了一点点向外的行程。暖光起来，它往前顶。周围那一圈还稳稳当当，只有中间那一点像被什么东西从里面抵住了。</p>
-<p>然后才松手。</p>
-<p>在 Blender 的动作时间轴上，第 54 帧，盖面开始下陷。第 61 帧，十二条曲面拧着旋进轮心。才过了 5 帧，轮胎就开始往两头撑。</p>
-<p>你猜轮盖什么时候才收完？</p>
+<p>再放一次，调到四分之一速。盯住中间那颗小铜帽。</p>
+<p>往里缩之前，先往外顶了一下。</p>
+<p>想想卷尺。手指一松，唰，整条尺子钻回盒子。可要是剪掉前面把尺子拽紧的那一下，剩下的就只是一截黄胶带飞快地往回跑。</p>
+<p>July 的轮子，也得先拽紧一下。</p>
+<p>当时给 Codex 的动作要求里，有半句特别关键。</p>
+<blockquote>
+<p>盖子整体往里一塌，唰一下旋转的收回中心，同时轮胎开始变形。</p>
+</blockquote>
+<p>“唰”很好记。最容易漏掉的是“同时”。</p>
+<p>把 Blender 的动作时间轴摊开，轮盖从第 61 帧开始旋收。只过了 5 帧，胎带就往两头撑开了。</p>
+<p>轮盖什么时候才收完？</p>
 <p>第 115 帧。</p>
-<p>也就是说，你以为先看见轮盖收好，再看见轮胎撑开，其实这俩家伙几乎是抢着一块儿干完的。难怪眼睛来不及跟。</p>
-<p>还有一下容易漏掉。履带落下去，整个轮罩跟着往下一坐，又轻轻弹回来一点。</p>
-<p>我很喜欢这个落地。前一秒钟，我们还在明目张胆地让一整块轮盖缩进一个根本装不下它的地方。到最后，却又老老实实地交代了一下这家伙有多重。</p>
-<p>为了让那块圆盖有地方去，我们真做过一套六片联动的机械装置。最后留在 July 身上的，是这颗小铜帽往外顶的那一下。</p>
-<p>现在换回原速。</p>
-<p>我猜你这回会比刚才早一点，听见那声“唰”。</p>
-</article><aside class="next"><small>接着读　 /　 04</small><a href="door.html">July 的肚子里，有个我没装过的锁扣　→</a></aside></main><footer><span>© Bobby · ONESEC·LAB</span><a href="archive.html#character">角色设定</a><a href="archive.html#record">创作记录</a><a href="https://github.com/ChangeNaming/july-character">GitHub ↗</a></footer><script>(()=>{
+<p>整个旋收过程中，几乎一直有另一股力在把轮胎往外拉。一个往里拧，一个往外挣。看上去干脆利落，慢放才看得出这两股劲儿在较劲。</p>
+<p>最后还有一下。履带落地，轮罩跟着往下一坐，轻轻弹回来。</p>
+<p>一整块圆盖能缩进一个根本装不下的地方。落地那一下，却得老老实实交代清楚，这家伙有多重。</p>
+</article><aside class="next"><small>接着读　 /　 04</small><a href="door.html">July 的肚子里，有个从没装过的锁扣　→</a></aside></main><footer><span>© Bobby · ONESEC·LAB</span><a href="archive.html#character">角色设定</a><a href="archive.html#record">创作记录</a><a href="https://github.com/ChangeNaming/july-character">GitHub ↗</a></footer><script>(()=>{
  const movie=document.querySelector('#latch')
  const wheel=document.querySelector('#wheel')
  if(wheel){

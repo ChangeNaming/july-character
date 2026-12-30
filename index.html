@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我用 Python，给一张 AI 生成的图写了个后脑勺 · July</title><meta name="description" content="先把 July 转过去，看看他的后脑勺。"><style>*{box-sizing:border-box}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="stage/poster.webp"><title>给 Codex 一张角色图，能在 Blender 里走多远？ · July</title><meta name="description" content="最难还原的地方，藏在 July 的耳朵后面。"><style>*{box-sizing:border-box}
 :root{--paper:#fffbf3;--warm:#ed671d;--ink:#38241a;--muted:#815a43;--line:#e6d6c4;--red:#a83b0a;--display:"Songti SC","Noto Serif CJK SC","SimSun",serif}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.88 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:5px}
@@ -67,133 +67,233 @@ footer{gap:12px}footer span{width:100%}
 }
 @media(max-width:380px){nav>div{gap:9px}.brand:before{display:none}.hero h2{font-size:26px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style><body><nav><div><a href="index.html" class="brand">ONESEC·LAB</a><a href="index.html" aria-current="page">后脑勺</a><a href="smile.html">笑眼</a><a href="wheel.html">轮盖</a><a href="door.html">开舱</a></div></nav><main><header class="hero wrap"><div><small class="number">BLENDER　 /　 01</small><h1>July</h1>
-<h2>我用 Python，给一张<br>AI 生成的图写了个后脑勺</h2>
-<p>先把 July 转过去，看看他的后脑勺。</p><p class="tip">左右拖动看一圈，点一下就能停住。</p></div>
-<div><div class="stage"><img alt="July 在黄铜镶边的圆形展台上歪头微笑" src="assets/july-display.png"><canvas id="spin" tabindex="0" role="slider" aria-label="拖动查看 July，左右方向键调整角度，空格暂停或继续" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" width="600" height="800"></canvas></div>
-<div class="controls"><output id="angle" aria-live="off">000°</output><button id="auto">暂停</button><button data-frame="0">正面</button><button data-frame="60">侧面</button><button data-frame="120">背面</button></div></div></header><article><p class="lede">看见了吧。白的。圆的。中间什么也没有。</p>
-<p>我等这块地方等了好久。</p>
-<p>我叫 Bobby，想给自己找个拍视频的搭档。生图模型画出 July 歪着脑袋、伸手去按肚子那张图的时候，我就认定是他了。</p>
-<p>麻烦出在我想拍下一个镜头。</p>
-<p>我想让他背对镜头忙自己的事。我在后面喊一声 July，他先停手，脑袋转过来一点，露出半只眼睛。</p>
-<p>你去看<a href="watch/origin.jpg">当时那张图</a>。两个姿势都有了，连他耳朵上那一圈小齿都画了。偏偏我要开拍的第一帧，整张图里都找不着。</p>
-<p>我跟 Codex 干了件挺有意思的事。打开 Blender，清空场景。照着我挑中的那张图，用 Python 把这个小家伙从头写了一遍。</p>
-<h2>先写一个圈</h2>
-<p>我的第一反应是，往 Blender 里加个球。July 嘛，白色大脑袋，正面嵌一块黑玻璃，能有多难。</p>
-<p>你试着拿手指顺着他的脸划一圈。到下巴这儿，手指会横着走一小段，再往上拐。顺着侧面往后摸，又很快摸到一个饱满的弧。</p>
-<p>把球撑到跟他脑袋一样宽，到了安玻璃的位置，两边已经往回收了。把整颗球压扁，后面又瘪了。</p>
-<p>后来我们把脑袋想成了一摞套在同一根轴上的铁丝圈。轴从鼻尖指向后脑勺。对，他没鼻子。你大概知道我说的是哪儿。</p>
-<p>第一圈放在脑袋最后面，小得像一枚纽扣。往前走，圈越来越大。到了脸旁边，开始给下巴留位置。再往前几圈，挨得突然特别近，边缘往里一卷，刚好收住那块黑玻璃。</p>
+
+.stage {touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:3px}
+.stage:active{cursor:grabbing}
+.stage>*{pointer-events:none}
+.stage video,.stage canvas,.stage img{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:0;margin:0;max-height:none;visibility:hidden}
+.stage[data-layer=still] img,.stage:not([data-layer]) img,.stage[data-layer=live] video,.stage[data-layer=draw] canvas{visibility:visible}
+.stage video{display:block;opacity:0;visibility:visible}
+.stage[data-layer=live] video{opacity:1}
+.curve{position:absolute;left:0;width:100%;height:auto;top:48%;stroke:#b85b24;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.stage:active .curve{opacity:.18}
+.hero .number{color:#a63f13;letter-spacing:.09em}
+.hero h2{font-size:clamp(26px,3vw,40px);text-wrap:balance;line-height:1.48}
+.hero p{text-wrap:pretty;max-width:24em}
+.hero .tip{margin-top:25px;letter-spacing:.03em}
+.split{--cut:50%;position:relative;isolation:isolate;width:min(100%,510px);aspect-ratio:3/4;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;overflow:hidden;margin:0 auto}
+.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.split .finished{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.split .wire{clip-path:inset(0 0 0 var(--cut))}
+.split input{position:absolute;opacity:0;pointer-events:none;width:100%;height:100%;inset:0;margin:0}
+.split .line{position:absolute;top:2%;bottom:1%;width:2px;left:var(--cut);transform:translateX(-1px);background:#f8772f;box-shadow:0 0 0 1px #fff6e955;pointer-events:none}
+.split span{display:grid;place-items:center;position:absolute;top:50%;left:clamp(23px,var(--cut),calc(100% - 23px));width:43px;height:43px;border-radius:50%;background:#fffdf9;color:#b44b12;box-shadow:0 3px 16px #30160030;border:2px solid #eb6d25;transform:translate(-50%,-50%);pointer-events:none}
+.split:focus-within span{box-shadow:0 0 0 4px #eb6d2530}
+.split svg{width:26px}
+#compare{margin:22px auto 36px;text-align:center}
+.split-labels{display:flex;justify-content:space-between;max-width:480px;margin:0 auto}
+.split-labels small{font:600 12px/1.6 system-ui;letter-spacing:.12em}
+blockquote{border-left:3px solid #ce7235;margin:28px 0;background:#faefdd90;padding:15px 24px;font-size:16px;line-height:1.85}
+blockquote p{margin:9px 0}
+.trace{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:28px 0 0;padding-block:18px;border-block:1px solid var(--line)}
+.trace b{font-size:15px;line-height:1.55;white-space:nowrap}
+.trace svg{flex:1;min-width:8px;height:16px;color:#d36c30}
+.trace b:last-child{color:#ae410e}
+@media(max-width:760px){.hero .number{display:block;letter-spacing:.09em;margin-bottom:8px}.hero h1{margin-left:0;font-size:60px}.hero h2{font-size:clamp(23px,6.7vw,30px);line-height:1.36}
+.hero .tip{margin-top:10px}.stage{width:min(90%,38vh)}.curve{stroke-width:2.7}
+.trace{gap:4px}.trace b{font-size:12px}.trace svg{max-width:26px}blockquote{padding:10px 16px}.split-labels small{font-size:11px}
+}
+
+</style><body><nav><div><a href="index.html" class="brand">ONESEC·LAB</a><a href="index.html" aria-current="page">建模</a><a href="smile.html">笑眼</a><a href="wheel.html">轮盖</a><a href="door.html">开舱</a></div></nav><main><header class="hero wrap"><div><small class="number">CODEX-6.3 ASTRA　×　BLENDER</small><h1>July</h1>
+<h2>给 Codex 一张角色图，<br>能在 Blender 里走多远？</h2>
+<p>身体刚转到侧面，脑袋就悄悄转回来了。</p>
+<p class="tip">左右拖动展示盘，轻点暂停或继续。</p></div>
+<div class="stage" id="spin" tabindex="0" role="slider" aria-label="旋转 July。左右方向键转动，空格暂停或继续。" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+<img alt="歪头微笑的 July 站在圆形展示盘上" fetchpriority="high" width="540" height="720" src="stage/poster.webp" draggable="false">
+<video muted playsinline loop disablepictureinpicture aria-hidden="true"></video><canvas width="540" height="720" aria-hidden="true"></canvas>
+<svg viewBox="0 0 450 68" aria-hidden="true" class="curve">
+<g><path d="M 92 4 C 19 12 1 36 79 52"/><path d="m 69 41 11 11 -15 6"/></g>
+<g transform="translate(450 0) scale(-1 1)"><path d="M 92 4 C 19 12 1 36 79 52"/><path d="m 69 41 11 11 -15 6"/></g></svg>
+</div></header>
+<article><p class="lede"><a href="watch/origin.jpg">最初那张生成图</a>只画了两个正面偏侧的姿势。转到这里，参考图已经用完了。</p>
+<h2>先把外壳划开</h2>
+<p>拉动中间的竖线。慢一点，停在笑眼上。</p>
+<figure id="compare">
+<div class="split-labels"><small>成品渲染</small><small>BLENDER 线框</small></div>
+<div class="split">
+<img class="finished" draggable="false" loading="lazy" decoding="async" data-src="stage/finish.webp" alt="带材质的成品" width="1200" height="1600">
+<img class="wire" draggable="false" loading="lazy" decoding="async" data-src="stage/wire.webp" alt="母版的真实网格与轮廓线" width="1200" height="1600">
+<input type="range" min="0" max="100" step="0.1" value="50" aria-label="成品覆盖比例，左右方向键调节">
+<i class="line"></i><span><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6 4 12 10 18 M18 6 24 12 18 18"/></svg></span>
+</div><figcaption>左右拖动，揭开材质。两侧取自同一姿势、同一台相机。</figcaption></figure>
+
+<p>每个发光的小方格都有四个顶点。靠近耳朵的那几格，顺着玻璃往后弯。往下看到领巾，连布边翻回来压住下一道褶子的地方，都有一圈圈的线。</p>
+<p>从空场景到眼前的 July，整套 Blender 建模程序都是 Codex 写的。</p>
+<p>把参考图交给 Astra，最值得花心思的地方在提示词的后半句。</p>
+<p>“照这张图做出 July”说完了。图上看不到的那一面，怎么算做对了？</p>
+<p>整个过程里，有条很关键的反馈，恰好出现在轮胎已经变形成功的时候。</p>
+<blockquote>
+<p>轮胎变形没有问题，但是人物形象还是有问题，比如两侧耳朵有错位，胳膊不一致，铭牌不一致。</p>
+</blockquote>
+<p>看起来像一句普通的改稿意见。放到工程里，刚好够拆出一次实验。</p>
+<h2>把“像不像”变成一道能验算的题</h2>
+<p>拿耳朵试试。</p>
+<p>正面看，两边都露出一点橙色。转到侧面，近处的齿纹缺了一截。到底是耳朵装歪了，还是脑袋把耳朵吃进去了？</p>
+<div class="trace"><b>锁定姿势</b><svg aria-hidden="true" viewBox="0 0 42 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 7H40 M33 2L40 7L33 12"/></svg><b>复现缺齿</b><svg aria-hidden="true" viewBox="0 0 42 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 7H40 M33 2L40 7L33 12"/></svg><b>修改底座</b><svg aria-hidden="true" viewBox="0 0 42 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 7H40 M33 2L40 7L33 12"/></svg><b>原位复测</b></div>
+<p><strong>根据这次实作整理的提示词</strong></p>
+<blockquote>
+<p>保留已经确认的轮胎变形。只检查耳盘和头壳的接触。</p>
+<p>固定姿势、相机和灯光，先复现侧面缺齿。检查两侧耳盘是否共轴，再沿安装方向测量齿圈上哪些点埋进了头壳。</p>
+<p>修正后，用同一机位重渲，按同一方法再量一次。改动要放进能被下一个镜头引用的角色母版。</p>
+</blockquote>
+<p>这里有个很容易放过的细节。两只耳朵就算穿在同一根轴上，照样会缺齿。</p>
+<p>把一枚硬币贴到鸡蛋上就明白了。硬币是平的，蛋壳是弯的。硬币边缘刚贴住，中间已经陷进去了。</p>
+<p>Codex 在 Blender 里做的那只小底座，正好有两张不同的脸。</p>
+<p>外侧是规规矩矩的圆形平面，托住旋钮。内侧沿圆周取 160 个方向，朝头壳发射射线，碰到哪里就记下哪里的深度。换个半径，再绕一圈。这样长出来的内侧，恰好贴着脑袋。</p>
+<p>修之前，每只耳朵检查 3,136 个齿圈顶点，575 个藏在壳里。</p>
+<p>修完，再量。两边都是 0。</p>
+<p>这段提示词里，最值得留下的是“修正后，用同一机位重渲”。</p>
+<p>相机往旁边挪几度，藏起来的齿就看不见了。只要相机不动，想交出一张完整的侧脸，就得真的把底座做好。</p>
+<h2>脑袋是怎么写出来的？</h2>
+<p>下面这个小实验，沿用建模脚本里真正的头壳参数。把滑块拉回起点。</p>
 <figure class="inter"><div class="row"><small>头壳线框</small><output id="read"></output></div><canvas id="geometry" data-type="shell" width="960" height="515"></canvas><input id="amount" type="range" min="1" max="16" value="16" aria-label="轮廓圈数"><div class="row"><button data-yaw="0">正面</button><button data-yaw="-0.93">斜面</button><button data-yaw="-1.571">侧面</button><button data-yaw="-3.14">背面</button></div><figcaption>把滑块拉到最左端，再往右推。橙色是刚缝上的一圈。拖动线框可以转向。这里按建模参数画出细分前的轮廓，纵线每四条显示一条。</figcaption></figure>
-<p>我很喜欢这里面的一行代码。</p>
+<p>后脑勺从一枚纽扣大小的圈开始。往前推，轮廓一点点撑开。快到玻璃边缘的时候，几圈线突然挨得很近，再往里收，形成一道圆唇。</p>
+<p>每圈 128 个点。第 2 圈开始，程序反复执行这一行。</p>
 <pre><code class="language-python">if j: F += join(N, (j-1)*N, j*N)
 </code></pre>
-<p>每做完一圈，就回头找上一圈。两边各取相邻的两个点，连成一小块四边形。沿着这一圈缝一趟，最后一针接回开头。</p>
-<p>一圈 128 个点。整个白色头壳用了 16 圈。</p>
-<p>现在我说“下巴再平一点”，终于有地方下手了。而且我可以放心地下手，后脑勺还在原来的地方。</p>
-<h2>耳朵底下，藏着我最喜欢的零件</h2>
-<p>把 July 转到侧面，看看那个橙色小旋钮。</p>
-<p>我特别喜欢它，第一次装上去就少了一截。</p>
-<p>想象一下，把一枚硬币按在鸡蛋上。你想让硬币贴紧一点，一使劲，边上还翘着，中间已经按进鸡蛋里了。</p>
-<p>三维软件不会拦你。甚至正面看着还挺可爱。等他一转头，橙色的齿就被白壳吃掉了。</p>
-<p>最后我们让 Blender 从耳朵外面朝脑袋发射一圈探针。每隔一点就问一次，喂，这儿离头壳还有多远？</p>
-<p>一圈问 160 次。换个半径，再问一圈。</p>
-<p>有了这一圈深浅，就可以给耳朵做一只小底座。贴脑袋那面顺着蛋壳走，朝外那面端端正正，刚好让旋钮坐上去。</p>
-<p>做完我发现，胸前那块小铜牌也能这么装。于是连上面的字和两颗铆钉，都跟着他的小肚子一起弯了。</p>
-<h2>我把他搬进了一个空文件夹</h2>
-<p>写到这儿，我临时起了个念头。</p>
-<p>假如电脑上有关 July 的东西都丢了，只剩下写他的那几段程序，我还能把他找回来吗？</p>
-<p>我真试了一次。新建一个空文件夹，往里面放了 11 个 Python 文件。没有那张生成图，没有现成的模型，连一张眼睛的贴图都没放。</p>
-<p>打开 Blender，从出厂设置开始，运行里面的 <code>body.py</code>。除了 Blender 自己带的东西，写胸牌时还从电脑里借了一款字体。</p>
-<p>文件夹里多了一个东西。</p>
-<p><code>ONESEC-Master.blend</code></p>
-<p>点开。July 歪着脑袋，手搭在肚子上，正冲我笑。</p>
-<p>我怕自己看谁都像他，把原来的 July 也请了回来。让俩人先站直，再一起歪头。每个姿势，程序把场景里可见的 172 个网格实例挨个查了一遍，连顶点的坐标也核对了。</p>
-<p>都对上了。</p>
-<p>再回去看那个文件夹。刚才放进去的 11 个文件加起来，51,841 字节。</p>
-<p>五十来 KB。</p>
-<p>就这么点东西，把那两颗铆钉都带回来了。</p>
-<p>这下，开头那个镜头可以拍了。</p>
-<p>第一场，第一镜。July 背对着我。</p>
-</article><aside class="next"><small>接着读　 /　 02</small><a href="smile.html">我把 July 的笑从脸上拿了下来　→</a></aside></main><footer><span>© Bobby · ONESEC·LAB</span><a href="archive.html#character">角色设定</a><a href="archive.html#record">创作记录</a><a href="https://github.com/ChangeNaming/july-character">GitHub ↗</a></footer><script>(()=>{
-const stage=document.querySelector('.stage'), canvas=document.querySelector('#spin')
-if(!canvas)return
-const ctx=canvas.getContext('2d'),preview=new Image(),toggle=document.querySelector('#auto'),degree=document.getElementById('angle'),path='turn/',cache=new Map(),loads=new Map()
-let f=0,mode=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,last=performance.now(),live=true,hold=last+1300,dir=1,painted='',running=0
-const wrap=n=>(n%240+240)%240
-function update(){
- toggle.innerHTML=mode?'<span aria-hidden="true">Ⅱ</span> 暂停':'<span aria-hidden="true">▶</span> 旋转'
- toggle.setAttribute('aria-pressed',String(mode))
-}
-function queue(){
- if(!live)return
- let c=Math.floor(wrap(Math.round(f))/10)
- for(let offset of [0,dir,-dir,2*dir]){
-  const id=(c+offset+24)%24
-  if(cache.has(id)||loads.has(id)||running>=3)continue
-  running++
-  let img=new Image()
-  loads.set(id,img)
-  img.decoding='async'
-  img.onload=()=>{running--;loads.delete(id);cache.set(id,img)
-   let d=Math.floor(wrap(f)/10)
-   for(let key of cache.keys())if(Math.min((key-d+24)%24,(d-key+24)%24)>3)cache.delete(key)
-   show();queue()
-  }
-  img.onerror=()=>{running--;setTimeout(()=>{loads.delete(id);queue()},8000)}
-  img.src=path+'t'+String(id).padStart(2,'0')+'.webp'
- }
+<p>从新旧两圈各取相邻的两个点，缝成一块四边形。绕完一周，最后一针接回第一针。</p>
+<p>16 圈，2,048 个点。交给 Blender 做曲面细分，那颗圆滚滚的脑袋就有了。</p>
+<h2>最后一个要求，拿掉参考图再跑一次</h2>
+<p>还有个办法，能把“下一个镜头还能不能用”问得更具体。</p>
+<blockquote>
+<p>从空目录重建角色。只保留建模脚本，列出外部依赖。用站直和歪头两个姿势核对原母版，找出几何和位置不一致的部件。</p>
+</blockquote>
+<p>这是根据重建实验整理的验收提示。实际测试时，空目录只放了 11 个 Python 文件。</p>
+<p>设计图、贴图、现成的 Blender 模型，全留在外面。</p>
+<p>在这台电脑上，让 Blender 5.3 从出厂设置启动，运行 <code>body.py</code>。胸牌上的字用到了系统里的 Arial Narrow Bold。</p>
+<p>文件夹里多出一个 <code>ONESEC-Master.blend</code>。</p>
+<p>打开，July 歪着脑袋，手搭在肚子上。</p>
+<p>长得像还不够。把刚生成的 July 和原母版一起拿来检查。先站直，再歪头。每个姿势各查 172 个网格实例，逐个核对顶点坐标、面数和空间变换。</p>
+<p>两次都对上了。</p>
+<p>最后看了一眼，刚才拷进去的 11 个文件加起来有多大？</p>
+<p><strong>51,841 字节。</strong></p>
+<p>连耳朵后面那圈看不见的弧度，都装进去了。</p>
+</article><aside class="next"><small>接着读　 /　 02</small><a href="smile.html">把 July 的笑从脸上拿下来，会剩下什么？　→</a></aside></main><footer><span>© Bobby · ONESEC·LAB</span><a href="archive.html#character">角色设定</a><a href="archive.html#record">创作记录</a><a href="https://github.com/ChangeNaming/july-character">GitHub ↗</a></footer><script>(()=>{
+const stage=document.querySelector('.stage'),video=stage.querySelector('video'),canvas=stage.querySelector('canvas'),g=canvas.getContext('2d')
+const spare=document.createElement('canvas'),skim=new Image(),mask=spare.getContext('2d',{willReadFrequently:true})
+spare.width=540;spare.height=1440
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,loop=18,wrap=t=>(t%loop+loop)%loop
+let play=!reduced,active=true,down=null,pos=0,started=false,seek=null,packed=false,paintId=0,pending=false,ready=false,blocked=false
+const style=(type)=>{stage.dataset.layer=type}
+const label=()=>{stage.setAttribute('aria-valuenow',String(Math.floor(wrap(pos)*20)));stage.setAttribute('aria-valuetext',play?'缓慢旋转中':'已暂停')}
+function prepare(){if(!skim.src){skim.decoding='async';skim.src='stage/skim.webp'}}
+function quick(t){
+ if(!skim.naturalWidth)return
+ const j=Math.round(t*4)%72
+ g.clearRect(0,0,540,720);g.drawImage(skim,(j%9)*198,Math.floor(j/9)*264,198,264,0,0,540,720);style('draw')
 }
 function show(){
- let n=wrap(Math.round(f)),im=cache.get(Math.floor(n/10)),j=n%10,w=600,h=800,cols=5
- if(!im){
-  if(!preview.naturalWidth)return
-  im=preview;j=Math.round(n/10)%24;w=270;h=360;cols=6;n=j*10
+ if(video.readyState<2 || down?.moved||seek!==null||!ready)return
+ if(!packed){style('live');return}
+ try{
+  mask.drawImage(video,0,0);let pix=mask.getImageData(0,0,540,1440),p=pix.data,n=p.length>>1
+  for(let k=0;k<n;k+=4)p[k+3]=p[k+n]
+  g.putImageData(pix,0,0,0,0,540,720);style('draw')
+ }catch{prepare();quick(video.currentTime)}
+}
+function watch(){
+ if(!packed||video.paused||!active||pending)return
+ pending=true
+ const tick=()=>{pending=false;if(!video.paused&&active){show();watch()}}
+ if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(tick)
+ else requestAnimationFrame(tick)
+}
+let manual=false,preflight
+function warm(){
+ clearTimeout(preflight)
+ if(!ready||started||!active||!play||down||document.hidden)return
+ const q=video.buffered
+ if(q.length&&q.end(0)>1.65||manual||video.readyState===4&&video.buffered.length&&video.buffered.end(0)>.96){manual=true;sync();return}
+ preflight=setTimeout(warm,90)
+}
+function sync(){
+ if(!started&&!manual){warm();label();return}
+ if(play&&active&&!down&&!document.hidden){
+  video.play().then(()=>{blocked=false;watch()}).catch(e=>{if(e.name==='NotAllowedError')blocked=true})
+ }else video.pause()
+ label()
+}
+function set(t){
+ pos=wrap(t);seek=pos;label()
+ if(!ready||video.readyState<1){quick(pos);return}
+ if(Math.abs(video.currentTime-pos)<.001&&!video.seeking){seek=null;show();return}
+ video.currentTime=pos
+}
+function changeSource(fallback){
+ packed=fallback;ready=false;style('still')
+ video.defaultMuted=video.muted=true;video.playsInline=true;video.loop=true;video.preload='auto'
+ video.src=packed?'stage/turn.mp4':'stage/turn.webm'
+ video.load()
+}
+video.onloadeddata=()=>{
+ ready=true
+ if(!packed&&location.protocol!=='file:'){
+  try{
+   mask.drawImage(video,0,0,1,1,0,0,1,1)
+   if(mask.getImageData(0,0,1,1).data[3]>8){changeSource(true);return}
+  }catch{}
  }
- let key=n+':'+w
- if(painted===key)return
- ctx.clearRect(0,0,600,800)
- ctx.drawImage(im,(j%cols)*w,Math.floor(j/cols)*h,w,h,0,0,600,800)
- painted=key;stage.classList.add('ready')
- let value=n*1.5
- degree.textContent=String(Math.round(value)).padStart(3,'0')+'°'
- canvas.setAttribute('aria-valuenow',Math.round(value))
+ if(seek!==null)set(seek)
+ else show()
+ if(!play)prepare();warm()
 }
-function next(t){
- if(!live)return
- if(mode&&!drag&&t>hold&&document.visibilityState==='visible'&&(cache.has(0)||preview.naturalWidth||painted)){
-  dir=1;f=wrap(f+Math.min(80,t-last)*.012);show();queue()
- }
- last=t;requestAnimationFrame(next)
+video.oncanplay=()=>{sync();show()}
+video.onplaying=()=>{if(!started){started=true;setTimeout(prepare,2300);setTimeout(loadSplit,3100)}show();watch()}
+video.onseeked=()=>{if(!ready||down?.moved)return;seek=null;show()}
+video.ontimeupdate=()=>{if(!video.paused&&!down){pos=video.currentTime;label()}}
+video.onerror=()=>{if(!packed)changeSource(true);else{prepare();quick(pos)}}
+skim.onload=()=>{if(down?.moved||!ready&&seek!==null)quick(pos)}
+stage.onpointerdown=e=>{
+ if(e.button!==0||down)return
+ manual=true;prepare()
+ down={id:e.pointerId,x:e.clientX,base:seek??video.currentTime,moved:false}
+ stage.setPointerCapture(e.pointerId);sync()
 }
-function go(x){
- mode=false;f=wrap(x);show();queue();update()
+stage.onpointermove=e=>{
+ if(!down||e.pointerId!==down.id)return
+ const dx=e.clientX-down.x
+ if(!down.moved&&Math.abs(dx)<4)return
+ down.moved=true;play=false;pos=wrap(down.base+dx/stage.getBoundingClientRect().width*13.5)
+ cancelAnimationFrame(paintId)
+ paintId=requestAnimationFrame(()=>{if(down){quick(pos);label()}})
 }
-canvas.addEventListener('pointerdown',e=>{
- if(drag||e.button!==0)return
- drag={id:e.pointerId,x:e.clientX,initial:f,moved:false}
- canvas.setPointerCapture(e.pointerId)
-})
-canvas.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId)return
- let dx=e.clientX-drag.x
- if(!drag.moved&&Math.abs(dx)<3)return
- drag.moved=true;dir=dx<0?-1:1;go(drag.initial+dx/canvas.getBoundingClientRect().width*180)
-})
-function play(){mode=!mode;hold=performance.now();update();queue()}
-canvas.onpointerup=e=>{if(drag&&drag.id===e.pointerId){if(!drag.moved)play();drag=null}}
-canvas.onlostpointercapture=canvas.onpointercancel=()=>drag=null
-canvas.onkeydown=e=>{
+function release(e){
+ if(!down||down.id!==e.pointerId)return
+ const d=down;down=null;cancelAnimationFrame(paintId)
+ if(d.moved)set(pos)
+ else if(e.type==='pointerup')play=blocked||!play
+ sync()
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=release
+stage.onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight','Home','End',' ','Enter'].includes(e.key))return
- e.preventDefault()
- if(e.key===' '||e.key==='Enter')play()
- else go(e.key==='Home'?0:e.key==='End'?239:f+(e.key==='ArrowLeft'?-4:4))
+ e.preventDefault();manual=true
+ if([' ','Enter'].includes(e.key))play=!play
+ else {play=false;set(e.key==='Home'?0:e.key==='End'?17.95:pos+(e.key==='ArrowLeft'?-.25:.25))}
+ sync()
 }
-toggle.onclick=play
-document.querySelectorAll('[data-frame]').forEach(el=>el.onclick=()=>go(Number(el.dataset.frame)))
-preview.onload=show;preview.src=path+'mini.webp'
-new IntersectionObserver(([e])=>{if(live===e.isIntersecting)return;live=e.isIntersecting;if(live){last=performance.now();queue();requestAnimationFrame(next)}}).observe(canvas)
-update();queue();requestAnimationFrame(next)
+document.addEventListener('visibilitychange',sync)
+new IntersectionObserver(([e])=>{active=e.isIntersecting;sync()}).observe(stage)
+changeSource(/(iPad|iPhone|iPod)/.test(navigator.userAgent)||(/^((?!chrome|android).)*safari/i.test(navigator.userAgent))||!video.canPlayType('video/webm; codecs="vp9"'))
+label()
+const panel=document.querySelector('.split'),bar=panel.querySelector('input')
+function loadSplit(){for(const el of panel.querySelectorAll('[data-src]')){el.src=el.dataset.src;el.removeAttribute('data-src')}}
+new IntersectionObserver(([entry])=>{if(entry.isIntersecting)loadSplit()},{rootMargin:'100px'}).observe(panel)
+if(reduced)loadSplit()
+bar.oninput=()=>panel.style.setProperty('--cut',bar.value+'%')
+function slide(e){bar.value=Math.max(0,Math.min(100,100*(e.clientX-panel.getBoundingClientRect().left)/panel.clientWidth));bar.oninput()}
+panel.onpointerdown=e=>{if(e.button!==0)return;bar.focus({preventScroll:true});panel.setPointerCapture(e.pointerId);slide(e)}
+panel.onpointermove=e=>{if(panel.hasPointerCapture(e.pointerId))slide(e)}
 })()
 </script><script>(()=>{
 const cv=document.querySelector('#geometry')
