@@ -2,6 +2,8 @@
 
 **ONESEC·LAB　/　互动专栏　/　1.4.0**
 
+[单独和 July 玩一会儿](https://changenaming.github.io/july-character/play/)
+
 [给 Codex 一张角色图，能在 Blender 里走多远？](https://changenaming.github.io/july-character/?v=1.4.0)
 
 移动鼠标或轻点屏幕，看看 July 的视线。试试点一下脑袋，或者按住拖到侧面。再[拉开渲染与线框](https://changenaming.github.io/july-character/?v=1.4.0#compare)，沿着笑眼、耳盘和领巾看看程序建出来的网格。
