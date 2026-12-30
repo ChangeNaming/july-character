@@ -104,6 +104,26 @@ blockquote p{margin:9px 0}
 .trace{gap:4px}.trace b{font-size:12px}.trace svg{max-width:26px}blockquote{padding:10px 16px}.split-labels small{font-size:11px}
 }
 
+
+#compare{--view:min(100%,510px,max(370px,54svh));scroll-margin-top:16px}
+#compare .split,#compare .split-labels{width:var(--view)}
+.split:after{content:"";position:absolute;bottom:0;left:clamp(5px,var(--cut),100% - 5px);width:11px;height:7px;background:var(--warm);transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.mesh{--metal:#192936;position:relative;margin:6px auto 0;padding:27px 0 19px;display:grid;grid-template-columns:.88fr repeat(3,1fr);background:var(--metal);clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px);color:#fff9ec}
+.mesh:before,.mesh:after{content:"";position:absolute;top:0;inset-inline:20px;height:5px;background:repeating-linear-gradient(90deg,#7795a6 0 1px,transparent 1px 8px)}
+.mesh:after{height:9px;background:repeating-linear-gradient(90deg,#ffa163 0 1px,transparent 1px 40px)}
+.mesh div+div{border-left:1px solid #425463}
+.mesh dt{display:flex;align-items:center;justify-content:center;gap:7px;color:#d2e1e9;font:500 14px/1.4 system-ui,sans-serif;letter-spacing:.06em}
+.mesh svg{width:21px;height:21px;color:#ff934b}
+.mesh dd{font:700 clamp(26px,4.35vw,34px)/1.12 Consolas,"SFMono-Regular",monospace;letter-spacing:-.045em;margin:7px 0 0;font-variant-numeric:tabular-nums}
+#compare figcaption{margin-top:10px;font-size:13px;text-wrap:pretty}
+@media(max-width:650px){
+.mesh{grid-template-columns:1fr 1fr;row-gap:27px;padding:22px 0 14px}
+.mesh div:nth-child(3){border-left:0}
+.mesh div:first-child:after{position:absolute;content:"";top:calc(50% + 4px);inset-inline:6%;height:1px;background:#425463}
+.mesh dd{font-size:clamp(25px,7.7vw,33px);margin-top:4px}
+.mesh dt{font-size:13px;gap:5px}.mesh svg{width:18px;height:18px}
+#compare figcaption span{display:block}
+}
 </style><body><nav><div><a href="index.html" class="brand">ONESEC·LAB</a><a href="index.html" aria-current="page">建模</a><a href="smile.html">笑眼</a><a href="wheel.html">轮盖</a><a href="door.html">开舱</a></div></nav><main><header class="hero wrap"><div><small class="number">CODEX-6.3 ASTRA　×　BLENDER</small><h1>July</h1>
 <h2>给 Codex 一张角色图，<br>能在 Blender 里走多远？</h2>
 <p>身体刚转到侧面，脑袋就悄悄转回来了。</p>
@@ -125,7 +145,9 @@ blockquote p{margin:9px 0}
 <img class="wire" draggable="false" loading="lazy" decoding="async" data-src="stage/wire.webp" alt="母版的真实网格与轮廓线" width="1200" height="1600">
 <input type="range" min="0" max="100" step="0.1" value="50" aria-label="成品覆盖比例，左右方向键调节">
 <i class="line"></i><span><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6 4 12 10 18 M18 6 24 12 18 18"/></svg></span>
-</div><figcaption>左右拖动，揭开材质。两侧取自同一姿势、同一台相机。</figcaption></figure>
+</div>
+<dl class="mesh" aria-label="July 本体的 Blender 网格统计"><div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path stroke="#8da4b4" d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg>网格实例</dt><dd>172</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path stroke="#8da4b4" d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>顶点</dt><dd>351,144</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path stroke="#8da4b4" d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/><path d="M3 7l9 5" stroke-width="3"/></svg>边</dt><dd>690,593</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path stroke="#8da4b4" d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/><path d="M12 12l9-5v10Z" fill="currentColor"/></svg>三角面</dt><dd>693,490</dd></div></dl>
+<figcaption>同一姿势，同一机位。<span>统计 July 本体经修改器计算后的网格，不含展示盘。</span></figcaption></figure>
 
 <p>每个发光的小方格都有四个顶点。靠近耳朵的那几格，顺着玻璃往后弯。往下看到领巾，连布边翻回来压住下一道褶子的地方，都有一圈圈的线。</p>
 <p>从空场景到眼前的 July，整套 Blender 建模程序都是 Codex 写的。</p>
